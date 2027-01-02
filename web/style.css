@@ -216,3 +216,5 @@ dialog .own input[type=color]{flex:none;width:46px;height:34px;min-height:0;padd
 .glow{display:grid;gap:4px}.glow input{width:100%}
 #topup{opacity:.85!important;position:fixed;right:14px;top:14px;z-index:6}#topup.news{color:#ffc46b}@media(max-width:760px){#topup{top:52px;right:10px}}
 input{accent-color:#9a6bea}
+#its-link{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;margin:0 0 14px;padding-left:58px}#its-link b{font:20px/1.2 Fell,Georgia,serif;font-weight:400}#its-link span{font-size:16px;color:var(--soft)}#its-link button{grid-area:1/2/3/3}
+#link p{margin:8px 0}#link .g-soft{color:var(--soft);font-size:16px}#link .g-said{min-height:1.4em;color:#ff9a8a}#link h4{font:20px/1.2 Fell,Georgia,serif;font-weight:400;margin:10px 0 4px}#link input{margin:5px 0}.g-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.g-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 16px;padding-left:28px;margin:10px 0;user-select:text}

@@ -38,6 +38,7 @@ type Planet struct {
 	Path string `json:"path,omitempty"` // what it opens, if it isn't one of our own apps: a file, or a website
 	App  string `json:"app,omitempty"`  // the name of a program that's looked for; Path opens until it's found
 	Said string `json:"said,omitempty"` // the name a website gave itself
+	Prog string `json:"prog,omitempty"` // the program's name on the PC where it was chosen; other PCs look for it by that (sky.go)
 	Look
 }
 
@@ -289,7 +290,9 @@ func starters() []Planet {
 }
 
 // placeholder says a planet doesn't open anything yet.
-func (p Planet) placeholder() bool { return p.Path == "" && p.App == "" && !p.builtIn() }
+func (p Planet) placeholder() bool {
+	return p.Path == "" && p.App == "" && p.Prog == "" && !p.builtIn()
+}
 
 func isIcon(name string) bool {
 	_, err := webFS.ReadFile("web/img/planets/" + name + ".webp")
@@ -1136,6 +1139,9 @@ func (a *App) addProgram(p program) (string, error) {
 		return k.id, a.planets.add(Planet{ID: k.id})
 	}
 	n := Planet{ID: newID(5), Name: short(p.name), Path: p.path}
+	if !isSite(p.path) {
+		n.Prog = p.name
+	}
 	said, icon := faceOf(p.path)
 	if said != "" {
 		n.Said = short(said)
@@ -1201,6 +1207,14 @@ func (a *App) choose(id, path, name string, out map[string]any) error {
 		return a.become(id, k, out)
 	}
 	n := Planet{ID: id, Name: p.Name, Path: path, At: p.At}
+	if !isSite(path) {
+		n.Prog = name
+	}
+	if k == nil && p.Prog != "" && p.Path == "" && !isSite(path) { // it came from another PC, and this is where the program is here
+		n.Name, n.Prog, n.Look = p.Name, p.Prog, p.Look
+		out["id"] = id
+		return a.swapFor(id, n)
+	}
 	if k != nil {
 		n.ID = newID(5)
 	}

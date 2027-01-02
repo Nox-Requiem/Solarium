@@ -5,7 +5,7 @@
 <title>Solarium</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#04050b">
-<link rel="icon" href="icon-256.png?1.18.0">
+<link rel="icon" href="icon-256.png?1.19.0">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="main">
@@ -35,6 +35,7 @@
     <button id="add-open" class="bright wide" type="button">Add an app</button>
     <ul id="mine"></ul>
     <div id="its-fire"><i></i><b>Solar Auroras</b><span>Their colors, and how strongly they glow</span><button id="fire-open" type="button">Change</button></div>
+    <div id="its-link"><b>Your other PCs</b><span id="link-line"></span><button id="link-open" type="button">Change</button></div>
     <div id="its-nox"><b>Nox Requiem layout</b><span>All our apps, in their usual places and looks</span><button id="nox" type="button">Use this layout</button></div>
     <div class="about"><span id="version"></span><label><input id="looks" type="checkbox"> Look for new versions</label><button id="look-newer" type="button">Look now</button><button id="licenses" type="button">Credits</button></div>
     <div class="row"><button id="look" type="button">Look again</button><button id="places-close" class="bright" type="button">Done</button></div>
@@ -71,6 +72,12 @@
     <label class="glow"><span>How strongly they glow</span><input id="fire-strength" type="range" min="0" max="100"></label>
     <div class="row"><button data-back class="bright" type="button">Done</button></div>
   </section>
+  <section data-part="link" hidden>
+    <h1>Your other PCs</h1>
+    <div id="link"></div>
+    <p>Websites open on every PC. Programs are looked for on each PC by their name, and where one isn't found, a click on its planet lets you show it.</p>
+    <div class="row"><button data-back class="bright" type="button">Done</button></div>
+  </section>
   <section data-part="planets" hidden>
     <h1>Choose a planet</h1>
     <p>You can put a metal ring round it afterwards.</p>
@@ -83,6 +90,11 @@
 <script src="sky.js"></script>
 <script src="belt.js"></script>
 <script src="fire.js"></script>
+<script src="words.js"></script>
+<script src="sync.js"></script>
+<script src="gravity.js"></script>
+<script src="skies.js"></script>
 <script src="app.js"></script>
+<script src="link.js"></script>
 </body>
 </html>

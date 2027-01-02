@@ -179,7 +179,7 @@ func (a *App) api(w http.ResponseWriter, r *http.Request, what string) {
 		fail(w, 405, "That isn't possible.")
 		return
 	}
-	if a.windowAPI(w, r, what) {
+	if a.skyAPI(w, r, what) || a.windowAPI(w, r, what) {
 		return
 	}
 	if what == "look" {

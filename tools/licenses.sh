@@ -6,3 +6,4 @@ GOOS=windows go list -deps -f '{{with .Module}}{{if not .Main}}{{.Path}} {{.Dir}
 add "Go" "$(go env GOROOT)/LICENSE"
 add "Pictures" web/img/planets/CREDITS.txt
 add "Fonts" web/fonts/LICENSES.txt; add "SIL Open Font License" web/fonts/OFL.txt
+add "The list of secret words (bitcoinjs/bip39)" web/words-LICENSE.txt

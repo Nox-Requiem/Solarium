@@ -48,6 +48,10 @@ Go. All the source code is here if you'd like to check it or [build it yourself]
 **Solar Auroras:** the cloudy fire round the system comes in fourteen colorings, or choose your own main, secondary and
 accent color. They're in the gear.
 
+**Your other PCs:** with [Gravity](https://github.com/AuroraDizon/Gravity) on a computer at home that stays on, your solar systems look the
+same on every PC. It's in the gear. Everything is locked before it leaves a PC, so the server can't read it. Programs are looked for on each PC by
+their name, and where one isn't found, a click on its planet lets you show it.
+
 **The Nox Requiem apps** (Sol Light, Mercury, Luna, Europa, Pallas, Jupitoria, Neptuna, Tempest, Plutonia Archive, Mars, Venus, Terra Nova and Planet X) have a layout of their own: choose
 **Start with the Nox Requiem apps** in the welcome note, or **Nox Requiem layout** in the gear at any time. Those on your PC are found
 by themselves, and the others lead to their download page. Your other planets stay. [Pallas](https://github.com/AuroraDizon/Pallas) travels in an

@@ -12,6 +12,7 @@ Needs Go 1.27.5 or newer. The pages in `web/` are built into the program.
 - `windows.go` where the window was, and whether it stays on top; `files.go` saving, and the newest good copy of a damaged file
 - `pins_windows.go` keeps the taskbar button, and other shortcuts to Solarium, on the newest copy and its logo
 - `win_windows.go` everything asked of Windows; `win_other.go` stand-ins so it also builds elsewhere for testing
+- `sky.go` what goes to someone's other PCs and what comes from them: names of programs, never where they are. `web/link.js` and `web/skies.js` (how two skies are joined) are the window's side; `web/gravity.js`, `web/sync.js` and `web/words.js` are copies from Gravity's `js/` folder (change them there), `net.go` the way to the home server
 - `web/` the window: `index.html`, with one line to the program (`live.js`), `app.js`, `sky.js` (the stars) and the planets, copied from the website
 
 `app.js` works out the orbits: it tries many arrangements and takes the one where no planet or name touches another during a turn. `tools/ring.py` (Blender's `bpy`) and `tools/rings.py` make the metal rings and the plain sun. The asteroid belt lies along the orbit of Pallas: `belt.js` draws it, and `tools/rocks.py` makes its rocks and the picture of Pallas from Pallas's own source. `tools/pluto.py` makes the picture of Plutonia, with its heart, from Plutonia's own. `tools/planets.py` draws the sets of planets in `web/img/planets/` (see its CREDITS.txt); `tools/licenses.sh` gathers all licenses in `web/licenses.txt`, which "Credits" shows. The logo is drawn by `tools/logo.py`, its smoke by a small fluid simulation; with `ring` it makes `web/img/solarium-fire.webp`, the fire round the whole system. That fire is Solarium itself (the planet with id `earth`, which has no orbit in the window).
@@ -32,7 +33,7 @@ Until 1.16.2 Solarium had a focus timer. It lives in Terra Nova now. What was wo
 Build:
 
     python3 tools/icofix.py solarium.ico                 # after changing the icon: plain bitmaps below 256 pixels
-    python3 tools/winres.py solarium.ico 1.18.0            # only after changing the icon or version
+    python3 tools/winres.py solarium.ico 1.19.0            # only after changing the icon or version
     GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui" -o Solarium.exe .
 
 The version is also `appVersion` in `main.go`, and goes behind `icon-256.png?` in the pages in `web/`. Test with `go test .`. To try it in an ordinary browser:
@@ -46,4 +47,4 @@ Solarium is MIT licensed, so you're welcome to fork it, change it and share your
 
 1. `go run ./tools/signrelease -newkey update.key` makes a key and prints its public half. Keep `update.key` private and backed up.
 2. Put your repository and the public half at the top of `update.go`.
-3. For each release, run `go run ./tools/signrelease -key update.key -version 1.18.0 -out release Solarium.exe` and add `Solarium.exe`, `Solarium-update.json` and `Solarium-update.json.sig` to a release tagged `v1.18.0`. Releases marked "pre-release" aren't seen.
+3. For each release, run `go run ./tools/signrelease -key update.key -version 1.19.0 -out release Solarium.exe` and add `Solarium.exe`, `Solarium-update.json` and `Solarium-update.json.sig` to a release tagged `v1.19.0`. Releases marked "pre-release" aren't seen.
