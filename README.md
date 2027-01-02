@@ -39,8 +39,8 @@ Go. All the source code is here if you'd like to check it or [build it yourself]
 ## Getting started
 
 1. Unzip the download somewhere it can stay, and double-click `Solarium.exe`.
-2. The first planets are placeholders. Click one to choose the app or website it opens, or choose
-   **Start with an empty sky** in the welcome note.
+2. Choose how to start in the welcome note: with the Nox Requiem apps, with placeholders (click one to
+   choose the app or website it opens), or with an empty sky.
 3. Right-click a planet to change its picture, ring, text and place. The gear in the corner lists them all
    and has **Add an app**.
 4. The small logos in the bottom left corner are your solar systems. The **+** makes a new one.
@@ -48,8 +48,9 @@ Go. All the source code is here if you'd like to check it or [build it yourself]
 **Solar Auroras:** the cloudy fire round the system comes in fourteen colorings, or choose your own main, secondary and
 accent color. They're in the gear.
 
-**The Nox Requiem apps** (Sol Light, Mercury, Luna, Europa, Pallas, Jupitoria, Neptuna, Tempest, Plutonia Archive, Mars, Venus, Terra Nova and Planet X) are found by themselves when they're on
-your PC, and are in the list in **Add an app**. [Pallas](https://github.com/AuroraDizon/Pallas) travels in an
+**The Nox Requiem apps** (Sol Light, Mercury, Luna, Europa, Pallas, Jupitoria, Neptuna, Tempest, Plutonia Archive, Mars, Venus, Terra Nova and Planet X) have a layout of their own: choose
+**Start with the Nox Requiem apps** in the welcome note, or **Nox Requiem layout** in the gear at any time. Those on your PC are found
+by themselves, and the others lead to their download page. Your other planets stay. [Pallas](https://github.com/AuroraDizon/Pallas) travels in an
 asteroid belt of its own.
 
 **Updates:** Solarium checks this project's releases when you open it and twice a day while it's open,

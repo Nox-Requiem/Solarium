@@ -192,7 +192,7 @@ const system = (() => {
         if (middle) { el.style.transform = ""; el.style.zIndex = ""; el.classList.remove("under", "above"); }
         if (x.ring) el.dataset.metal = x.ring; else delete el.dataset.metal;
         if (x.id !== "earth") dress($(".pic", el), x);
-        const name = $("b", el), tip = $(".tip", el), text = x.found ? x.about : state.looking && x.looked ? `Looking for ${x.name}…` : `I can't find ${x.name}. Click to show me where it is.`;
+        const name = $("b", el), tip = $(".tip", el), text = x.found ? x.about : state.looking && x.looked ? `Looking for ${x.name}…` : x.builtIn ? `${x.name} isn't on this PC yet. Click to get it.` : `I can't find ${x.name}. Click to show me where it is.`;
         if (name.textContent !== x.name) name.textContent = x.name;
         if (tip.textContent !== text) tip.textContent = text;
         el.classList.toggle("missing", !x.found); el.classList.toggle("placeholder", !!x.placeholder);
@@ -219,11 +219,21 @@ async function start(id){
   say(`Opening ${name}…`, 0);
   try {
     const j = await ask("open?id=" + id);
+    if (j.missing && p.builtIn) { say(""); el.classList.remove("opening"); return getApp(p); }
     if (j.missing) { say(`I can't find ${name}. Show me where it is.`, 9000); el.classList.remove("opening"); await choose(id); return; }
     say(j.already ? `${name} is already open.` : `Opening ${name}…`, j.already ? 2500 : 5000);
     await new Promise(r => setTimeout(r, j.already ? 300 : 2500)); // a second click right away shouldn't open it twice
   } catch (e) { say(e.message, 9000); }
   el.classList.remove("opening");
+}
+/* One of our own apps that isn't on this PC: get it, or show where it is. */
+function getApp(p){
+  const box = $("#get"), [no, own, go] = box.querySelectorAll("button");
+  $("p", box).textContent = `${p.name} isn't on this PC, or Solarium can't find it. Download it, unzip it and click ${p.name} again, and it opens.`;
+  box.hidden = false; go.focus();
+  no.onclick = () => box.hidden = true;
+  own.onclick = () => { box.hidden = true; choose(p.id); };
+  go.onclick = async () => { box.hidden = true; try { await ask("download?id=" + p.id); say(`The page of ${p.name} opens in your browser.`, 5000); } catch (e) { say(e.message, 9000); } };
 }
 async function choose(id){
   const {el} = bodies.get(id);
@@ -237,6 +247,7 @@ async function choose(id){
   finally { el.choosing = false; }
 }
 
+const noxText = "Use this layout";
 /* The dialog behind the gear: the list, adding an app, and changing a planet. */
 let editing = "", programs = [], listNote = "", filling = "", fromEdit = false, home = "";
 function openAt(go){ home = ""; if (!places.open) places.showModal(); go(); } // straight to a part, which then ends the visit
@@ -245,7 +256,7 @@ function part(name, forPlanet = ""){
   filling = forPlanet; fromEdit = false;
   if (name === "add") $("#add-title").textContent = !filling ? "Add an app or website" : planet(filling).placeholder ? "Choose what it opens" : `What should ${planet(filling).name} open?`;
   places.dataset.on = name; for (const s of places.children) s.hidden = s.dataset.part !== name;
-  places.scrollTop = 0;
+  places.scrollTop = 0; $("#nox").textContent = noxText;
   if (name !== "edit" && name !== "planets") editing = "";
   if (name !== "system" && name !== "planets") changing = "";
   if (name === "add") { $("#find").value = ""; $("#find").placeholder = "Search your apps, or type a website"; programs = []; listNote = "Looking through your Start menu…"; listPrograms(); $("#find").focus();
@@ -476,6 +487,11 @@ for (const b of $("#system-start .set").children) b.onclick = () => tell(`system
 /* For someone new, and for a new version. */
 $("#welcome-done").onclick = () => tell("welcome");
 $("#welcome-blank").onclick = async () => { await tell("system-fill?id=" + here().id); await tell("welcome"); say("Click the sun to add your first app.", 6000); };
+$("#welcome-nox").onclick = async () => { try { await ask("system-fill?with=nox&id=" + here().id); await ask("welcome"); say("Click a planet to open its app, or to get it.", 7000); } catch (e) { say(e.message, 9000); } };
+$("#nox").onclick = async e => {
+  if (e.target.textContent === noxText) { e.target.textContent = "Yes, use it"; say("Our apps get their usual places, names, pictures and rings back. Your other planets stay.", 9000); return; }
+  try { await ask("system-fill?with=nox&id=" + here().id); places.close(); say("There it is. Click a planet to open its app, or to get it.", 7000); } catch (err) { e.target.textContent = noxText; say(err.message, 9000); }
+};
 let later = "";
 /* The fire's colors: some to choose from, or your own three, and how much of it shows. */
 const fires = {

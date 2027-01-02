@@ -501,13 +501,20 @@ func (a *App) systemsAPI(w http.ResponseWriter, r *http.Request, what string) bo
 			l = starters()
 		}
 		out["id"], err = a.planets.newSystem(l)
-	case "system-fill": // placeholders for one that's still empty, or none
+	case "system-fill": // our own apps in their places, placeholders for one that's still empty, or none
 		err = a.planets.changeAll(func(u *universe) error {
 			i := u.at(id)
 			if i < 0 {
 				return errNoSystem
 			}
 			x := &u.Systems[i]
+			if r.URL.Query().Get("with") == "nox" {
+				l, err := arranged(x.Planets)
+				if err == nil {
+					x.Planets = l
+				}
+				return err
+			}
 			x.Planets = slices.DeleteFunc(x.Planets, Planet.placeholder)
 			if r.URL.Query().Get("with") == "placeholders" {
 				if len(x.Planets) > 1 {
@@ -916,6 +923,13 @@ func (a *App) planetsAPI(w http.ResponseWriter, r *http.Request, what string) bo
 			p.name = nameOf(p.path)
 		}
 		out["id"], err = a.addProgram(p)
+	case "download": // the page of one of our own apps, in the browser
+		page := downloadPage(id)
+		if page == "" {
+			err = errGone
+			break
+		}
+		err = launch(page)
 	case "choose":
 		a.mu.Lock()
 		p := a.programs[q.Get("program")]

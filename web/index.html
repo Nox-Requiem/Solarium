@@ -5,7 +5,7 @@
 <title>Solarium</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#04050b">
-<link rel="icon" href="icon-256.png?1.17.1">
+<link rel="icon" href="icon-256.png?1.18.0">
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="main">
@@ -15,7 +15,8 @@
 </main>
 
 <nav id="systems" aria-label="Your solar systems"></nav>
-<aside id="welcome" class="note" hidden><p><b>Welcome to Solarium.</b> These planets are placeholders. Click one to choose the app or website it opens, and right-click it to change its picture and the text under it. The gear in the corner has the settings.</p><div><button id="welcome-blank" type="button">Start with an empty sky</button><button id="welcome-done" class="bright" type="button">Got it</button></div></aside>
+<aside id="welcome" class="note" hidden><p><b>Welcome to Solarium.</b> How would you like to start? These planets are placeholders: click one to choose the app or website it opens. Or have the Nox Requiem apps, with a download page for each one you don't have yet. Right-click any planet to change it. The gear in the corner has the settings.</p><div><button id="welcome-nox" class="bright" type="button">Start with the Nox Requiem apps</button><button id="welcome-done" type="button">Start with placeholders</button><button id="welcome-blank" type="button">Start with an empty sky</button></div></aside>
+<aside id="get" class="note" hidden><p role="status"></p><div><button type="button">Not now</button><button type="button">Show where it is</button><button class="bright" type="button">Download page</button></div></aside>
 <aside id="newer" class="note" hidden><p></p><div><button type="button">Later</button><button class="bright" type="button">Update</button></div></aside>
 <p id="say" role="status"></p>
 <button class="tiny" id="topup" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2-5l2 2M19 4v5h-5"/></svg></button>
@@ -34,6 +35,7 @@
     <button id="add-open" class="bright wide" type="button">Add an app</button>
     <ul id="mine"></ul>
     <div id="its-fire"><i></i><b>Solar Auroras</b><span>Their colors, and how strongly they glow</span><button id="fire-open" type="button">Change</button></div>
+    <div id="its-nox"><b>Nox Requiem layout</b><span>All our apps, in their usual places and looks</span><button id="nox" type="button">Use this layout</button></div>
     <div class="about"><span id="version"></span><label><input id="looks" type="checkbox"> Look for new versions</label><button id="look-newer" type="button">Look now</button><button id="licenses" type="button">Credits</button></div>
     <div class="row"><button id="look" type="button">Look again</button><button id="places-close" class="bright" type="button">Done</button></div>
   </section>
@@ -58,7 +60,7 @@
     <label class="field"><span>Name</span><input id="system-name" maxlength="32" autocomplete="off" spellcheck="false"></label>
     <div class="field"><span>Logo</span><div class="set"><button id="system-planet" type="button">Choose a planet</button><button id="system-picture" type="button">Your own picture</button><button id="system-own" type="button">Same as its sun</button><input id="system-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif" hidden></div></div>
     <div class="field"><span>Ring</span><div class="set ring" id="system-ring" role="group" aria-label="Color of its ring"></div></div>
-    <div class="field" id="system-start"><span>Start with</span><div class="set"><button data-with="placeholders" type="button">Placeholder planets</button><button data-with="" type="button">An empty sky</button></div></div>
+    <div class="field" id="system-start"><span>Start with</span><div class="set"><button data-with="nox" type="button">Nox Requiem apps</button><button data-with="placeholders" type="button">Placeholder planets</button><button data-with="" type="button">An empty sky</button></div></div>
     <div class="row"><button id="system-remove" class="remove" type="button">Remove this system</button><button id="system-done" class="bright" type="button">Done</button></div>
   </section>
   <section data-part="fire" hidden>
